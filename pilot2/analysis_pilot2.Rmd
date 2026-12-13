@@ -5,7 +5,7 @@ output:
     toc: false
 knit: (function(input, encoding) rmarkdown::render(input = input, encoding = encoding, output_format = "github_document", output_dir = dirname(input), output_file = paste0(tools::file_path_sans_ext(basename(input)), ".md")))
 params:
-  data: "https://raw.githubusercontent.com/janurban/materials-love-study/main/pilot2/data_pilot2.sav"
+  data: "https://anonymous.4open.science/r/love-study-7D84/pilot2/data_pilot2.sav"
 ---
 
 ```{r setup, include = FALSE}
@@ -83,10 +83,11 @@ txt <- list()  # formatted numbers used in the text
 ```{r data}
 data_source <- params$data
 if (grepl("^https?://", data_source, ignore.case = TRUE)) {
-  # A github.com/.../blob/... link points to the web page, not the file:
-  # rewrite it to the raw-file address
-  data_source <- sub("^https?://github\\.com/([^/]+)/([^/]+)/blob/",
-                     "https://raw.githubusercontent.com/\\1/\\2/", data_source)
+  data_source <- sub(
+    "^https?://anonymous\\.4open\\.science/r/([^/]+)/(.+)$",
+    "https://anonymous.4open.science/api/repo/\\1/file/\\2",
+    data_source
+  )
   data_file <- tempfile(fileext = ".sav")
   download_status <- download.file(data_source, data_file, mode = "wb", quiet = TRUE)
   if (download_status != 0 || !file.exists(data_file) || file.size(data_file) == 0) {

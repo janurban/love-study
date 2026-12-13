@@ -62,7 +62,7 @@ Data files by study:
 
 ## Reproducing the analyses
 
-All analyses were run in R 4.5.1. Each script is self-contained: by default it downloads its data file directly from this repository, so it can be run without cloning the repository first.
+All analyses were run in R 4.5.1. Each script is self-contained: by default it downloads its data file directly from the anonymous repository https://anonymous.4open.science/r/love-study-7D84/, so it can be run without cloning a repository.
 
 1. Install R (≥ 4.5) and the packages the script needs (listed at the top of each script):
 

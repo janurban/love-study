@@ -6,8 +6,8 @@ output:
     toc: false
 knit: (function(input, encoding) rmarkdown::render(input = input, encoding = encoding, output_format = "github_document", output_dir = dirname(input), output_file = paste0(tools::file_path_sans_ext(basename(input)), ".md")))
 params:
-  data_url: "https://github.com/janurban/materials-love-study/blob/main/study1/data_study1_anonymized.RDS?raw=true"
-  codes_url: "https://github.com/janurban/materials-love-study/blob/main/study1/codes_study1.RDS?raw=true"
+  data_url: "https://anonymous.4open.science/r/love-study-7D84/study1/data_study1_anonymized.RDS"
+  codes_url: "https://anonymous.4open.science/r/love-study-7D84/study1/codes_study1.RDS"
   codes_id: "id"          # participant identifier in codes_study1.RDS
   data_id: "syst.id"      # matching identifier in data_study1_anonymized.RDS (checked after the merge)
   n_boot: 5000            # bootstrap draws for the mediation models (set lower, e.g. 500, while drafting)
@@ -193,8 +193,16 @@ writexl::write_xlsx(dat, "codes_study1.xlsx")
 
 ```{r load-data}
 read_rds_from_url <- function(url) {
+  url <- sub(
+    "^https?://anonymous\\.4open\\.science/r/([^/]+)/(.+)$",
+    "https://anonymous.4open.science/api/repo/\\1/file/\\2",
+    url
+  )
   tmp <- tempfile(fileext = ".rds")
-  download.file(url, destfile = tmp, mode = "wb", quiet = TRUE)
+  status <- download.file(url, destfile = tmp, mode = "wb", quiet = TRUE)
+  if (status != 0 || !file.exists(tmp) || file.size(tmp) == 0) {
+    stop("Could not download the RDS file from ", url)
+  }
   readRDS(tmp)
 }
 

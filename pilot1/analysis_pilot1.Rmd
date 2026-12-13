@@ -3,7 +3,7 @@ title: "Pilot Study 1 (Czech pilot, Love replication of Tang et al., 2025): Repr
 output: github_document
 knit: (function(input, encoding) rmarkdown::render(input = input, encoding = encoding, output_format = rmarkdown::md_document(variant = "gfm", toc = FALSE, preserve_yaml = FALSE), output_dir = dirname(input), output_file = paste0(tools::file_path_sans_ext(basename(input)), ".md")))
 params:
-  data: "https://raw.githubusercontent.com/janurban/materials-love-study/main/pilot1/data_pilot1.csv"
+  data: "https://anonymous.4open.science/r/love-study-7D84/pilot1/data_pilot1.csv"
 ---
 
 ```{r setup, include = FALSE}
@@ -47,14 +47,21 @@ structure.
 ```{r data}
 data_source <- params$data
 if (grepl("^https?://", data_source, ignore.case = TRUE)) {
-  # A github.com/.../blob/... link points to the web page, not the file:
-  # rewrite it to the raw-file address
-  data_source <- sub("^https?://github\\.com/([^/]+)/([^/]+)/blob/",
-                     "https://raw.githubusercontent.com/\\1/\\2/", data_source)
+  # Rewrite a 4open.science browser URL to the raw-file API endpoint.
+  data_source <- sub(
+    "^https?://anonymous\\.4open\\.science/r/([^/]+)/(.+)$",
+    "https://anonymous.4open.science/api/repo/\\1/file/\\2",
+    data_source
+  )
   data_file <- tempfile(fileext = ".csv")
   download_status <- download.file(data_source, data_file, mode = "wb", quiet = TRUE)
   if (download_status != 0 || !file.exists(data_file) || file.size(data_file) == 0) {
     stop("Could not download the data file from ", data_source)
+  }
+  first_bytes <- readBin(data_file, "raw", n = 256)
+  first_text <- rawToChar(first_bytes[first_bytes != 0])
+  if (grepl("^\\s*<!DOCTYPE html|^\\s*<html", first_text, ignore.case = TRUE)) {
+    stop("The URL returned HTML instead of CSV: ", data_source)
   }
 } else {
   data_file <- data_source
@@ -67,7 +74,7 @@ expected <- c("id", "submitdate", "lastpage", "startlanguage", "seed", "text",
               paste0("experience[SQ00", 1:2, "]"),
               paste0("quiz[SQ00", 1:9, "]"),
               paste0("intention[SQ00", 1:6, "]"),
-              "gender", "age", "educ", "comment")
+              "gender", "age", "educ")
 missing_cols <- setdiff(expected, names(data0))
 if (length(missing_cols) > 0) stop("Columns not found: ", paste(missing_cols, collapse = ", "))
 dim(data0)
