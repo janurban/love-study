@@ -2,7 +2,7 @@
 
 This repository contains the materials, anonymized data, and analysis scripts for the manuscript
 
-> *Feeling of Being Loved Does Not Increase Environmental Intention: Two Replications of Tang et al.'s (2025) Experiment* (manuscript submitted for publication).
+> *Feeling of Being Loved Does Not Increase Intention to Purchase Ecological Products: Two Replications of Tang et al.’s (2025) Experiment* (manuscript submitted for publication).
 
 The manuscript reports two preregistered, high-powered close replications of Experiment 1a of Tang et al. (2025), conducted in Czechia (Study 1, *N* = 1,000) and Poland (Study 2, *N* = 1,020), together with three pilot studies that prepared them. Participants recalled either a moment when they felt loved or an ordinary recent situation, and then rated their intention to buy EU-certified ecological products.
 
@@ -45,7 +45,7 @@ Each study has its own folder. Every folder contains the questionnaire, the anon
 | `questionnaire_*_anonymized.pdf` | The questionnaire as presented to participants, with an English translation |
 | `data_*` | Anonymized participant-level data (`.csv`, `.sav`, `.RDS`, or `.xlsx`; see below) |
 | `analysis_*.Rmd` | R Markdown script that reproduces all analyses of the study reported in the manuscript and its Supplementary Materials |
-| `analysis_*.pdf` (and `analysis_*.md` for the pilot studies) | Rendered output of the script, with all results and the R session information |
+| `analysis_*.pdf` (Study 2 also `analysis_study2.md`) | Rendered output of the script, with all results and the R session information |
 
 Data files by study:
 
@@ -62,7 +62,7 @@ Data files by study:
 
 ## Reproducing the analyses
 
-All analyses were run in R 4.5.1. Each script is self-contained: by default it downloads its data file directly from the anonymous repository https://anonymous.4open.science/r/love-study-7D84/, so it can be run without cloning a repository.
+All analyses were run in R 4.5.1. Each script is self-contained: by default it downloads its data file directly from the anonymous repository https://anonymous.4open.science/r/love-study-7D84/, so it can be run without downloading the repository first.
 
 1. Install R (≥ 4.5) and the packages the script needs (listed at the top of each script):
 
